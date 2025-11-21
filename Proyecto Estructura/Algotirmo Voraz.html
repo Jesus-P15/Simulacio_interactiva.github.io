@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Asignación de Becas - Simulación Greedy</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>Asignación de Becas por Mérito (Greedy)</h1>
+    <p class="subtitle">Simulación interactiva — 10 becas</p>
+  </header>
+
+  <main class="container">
+    <section class="controls card">
+      <h2>Controles</h2>
+
+      <div class="row">
+        <label>Promedio (peso %)</label>
+        <input id="weightProm" type="number" min="0" max="100" value="50" />
+      </div>
+      <div class="row">
+        <label>Participación (peso %)</label>
+        <input id="weightPart" type="number" min="0" max="100" value="30" />
+      </div>
+      <div class="row">
+        <label>SISBEN (peso %)</label>
+        <input id="weightSis" type="number" min="0" max="100" value="20" />
+      </div>
+
+      <div class="button-row">
+        <button id="btnInit" class="btn primary">Iniciar</button>
+        <button id="btnNext" class="btn" disabled>Siguiente decisión</button>
+        <button id="btnFinal" class="btn" disabled>Ver resultado final</button>
+        <button id="btnReset" class="btn" disabled>Reiniciar</button>
+      </div>
+
+      <div class="meta">
+        <div>Numero de becas: <strong id="numBecas">10</strong></div>
+        <div>Estudiantes: <strong id="totalStudents">0</strong></div>
+        <div>Seleccionados: <strong id="selectedCount">0</strong></div>
+        <div>Tiempo ejecución: <strong id="execTime">0 ms</strong></div>
+      </div>
+    </section>
+
+    <section class="visual card">
+      <h2>Ranking (puntaje total)</h2>
+      <div id="ranking" class="ranking"></div>
+    </section>
+
+    <section class="selected card">
+      <h2>Seleccionados (progresivo)</h2>
+      <ol id="selectedList" class="selected-list"></ol>
+    </section>
+
+    <section class="data card">
+      <h2>Tabla de estudiantes (datos y puntaje)</h2>
+      <div class="table-wrap">
+        <table id="studentsTable">
+          <thead>
+            <tr>
+              <th>ID</th><th>Nombre</th><th>Promedio</th><th>Part.</th><th>SISBEN</th><th>Puntaje</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="notes card">
+      <h3>Notas</h3>
+      <ul>
+        <li>Puedes modificar los pesos antes de "Iniciar". Los pesos deben sumar 100 (si no, se normalizan automáticamente).</li>
+        <li>El algoritmo es puramente voraz: selecciona los mayores puntajes hasta completar las 10 becas.</li>
+        <li>Archivo del Acuerdo: <code>/mnt/data/ACUERDO-DE-BECAS.pdf</code> (útil para justificar requisitos y restricciones).</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <small>Proyecto: Asignación de Becas por Mérito — Implementación Greedy — Jesús Peluffo-Jesus Mosquera</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+
+
+
+</html>
+
+
